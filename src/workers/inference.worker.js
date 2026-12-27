@@ -73,8 +73,7 @@ self.onmessage = async (event) => {
         initTimeMs,
         device: currentDevice,
       });
-    } catch (error) {
-      console.error('[Web Worker] Error in init:', error);
+    } catch {
       self.postMessage({
         type: 'error',
         device: device,
@@ -106,8 +105,7 @@ self.onmessage = async (event) => {
         inferenceTimeMs,
         device: currentDevice,
       });
-    } catch (error) {
-      console.error('[Web Worker] Error in inference:', error);
+    } catch {
       self.postMessage({
         type: 'error',
         error: 'The browser benchmark could not finish. Please try again.',

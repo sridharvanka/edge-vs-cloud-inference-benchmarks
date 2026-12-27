@@ -342,8 +342,7 @@ export default function Dashboard() {
 
       addLog('System', 'success', 'Targeted benchmark series complete.');
 
-    } catch (error: any) {
-      console.error(error);
+    } catch {
       addLog('System', 'error', 'The benchmark could not finish. Please try again.');
     } finally {
       setIsRunning(false);
@@ -441,8 +440,7 @@ export default function Dashboard() {
       }
 
       addLog('System', 'success', '🎉 Batch Benchmarking Suite Completed successfully!');
-    } catch (error: any) {
-      console.error(error);
+    } catch {
       addLog('System', 'error', 'The benchmark suite stopped. Please try again.');
     } finally {
       setIsBatchRunning(false);
