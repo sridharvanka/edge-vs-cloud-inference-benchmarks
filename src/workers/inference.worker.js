@@ -73,16 +73,13 @@ self.onmessage = async (event) => {
         initTimeMs,
         device: currentDevice,
       });
-    } catch (error) {
-      console.error('[Web Worker] Error in init:', error);
+    } catch {
       self.postMessage({
         type: 'error',
         device: device,
-        error: `Could not load model with ${device.toUpperCase()}. ${
-          device === 'webgpu' 
-            ? 'Ensure your browser supports WebGPU and it is enabled in your flag settings, or try WASM.' 
-            : error.message || error
-        }`,
+        error: device === 'webgpu'
+          ? 'This browser could not start the GPU benchmark. Try the WASM engine.'
+          : 'The browser benchmark could not start. Please try again.',
       });
     }
   }
@@ -108,11 +105,10 @@ self.onmessage = async (event) => {
         inferenceTimeMs,
         device: currentDevice,
       });
-    } catch (error) {
-      console.error('[Web Worker] Error in inference:', error);
+    } catch {
       self.postMessage({
         type: 'error',
-        error: `Inference failed: ${error.message || error}`,
+        error: 'The browser benchmark could not finish. Please try again.',
       });
     }
   }

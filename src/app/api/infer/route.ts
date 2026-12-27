@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
     console.error('[Server API Error]:', error);
     return NextResponse.json({ 
       success: false, 
-      error: `Server-side inference failed. ${error.message || error}` 
+      error: 'The benchmark could not finish. Please try again.' 
     }, { status: 500 });
   }
 }

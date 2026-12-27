@@ -97,7 +97,7 @@ export default function Dashboard() {
       } else if (data.type === 'error') {
         setProgressVal(null);
         setProgressMessage('');
-        addLog(data.device === 'webgpu' ? 'WebGPU' : 'WASM', 'error', data.error);
+        addLog(data.device === 'webgpu' ? 'WebGPU' : 'WASM', 'error', 'The browser benchmark could not finish. Try again or choose another engine.');
       }
     };
 
@@ -342,9 +342,8 @@ export default function Dashboard() {
 
       addLog('System', 'success', 'Targeted benchmark series complete.');
 
-    } catch (error: any) {
-      console.error(error);
-      addLog('System', 'error', `Targeted run failed: ${error.message || error}`);
+    } catch {
+      addLog('System', 'error', 'The benchmark could not finish. Please try again.');
     } finally {
       setIsRunning(false);
       setCurrentProgressText('');
@@ -441,9 +440,8 @@ export default function Dashboard() {
       }
 
       addLog('System', 'success', '🎉 Batch Benchmarking Suite Completed successfully!');
-    } catch (error: any) {
-      console.error(error);
-      addLog('System', 'error', `Batch suite interrupted: ${error.message || error}`);
+    } catch {
+      addLog('System', 'error', 'The benchmark suite stopped. Please try again.');
     } finally {
       setIsBatchRunning(false);
       setCurrentProgressText('');
