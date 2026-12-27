@@ -682,21 +682,21 @@ export default function Dashboard() {
                 onClick={() => selectPreset('short')}
                 disabled={isBatchRunning || isRunning}
               >
-                Short (~15 words)
+                Short (4 words)
               </button>
               <button 
                 className={`preset-chip ${activePreset === 'medium' ? 'active' : ''}`}
                 onClick={() => selectPreset('medium')}
                 disabled={isBatchRunning || isRunning}
               >
-                Medium (~150 words)
+                Medium (56 words)
               </button>
               <button 
                 className={`preset-chip ${activePreset === 'long' ? 'active' : ''}`}
                 onClick={() => selectPreset('long')}
                 disabled={isBatchRunning || isRunning}
               >
-                Long (~800 words)
+                Long (374 words)
               </button>
             </div>
 
@@ -970,9 +970,9 @@ export default function Dashboard() {
 
                 {/* X-Axis Tick Labels */}
                 {[
-                  { label: 'Short (~15 words)', x: 100 },
-                  { label: 'Medium (~150 words)', x: 260 },
-                  { label: 'Long (~800 words)', x: 420 }
+                  { label: 'Short (4 words)', x: 100 },
+                  { label: 'Medium (56 words)', x: 260 },
+                  { label: 'Long (374 words)', x: 420 }
                 ].map((tick, i) => (
                   <g key={i}>
                     <line x1={tick.x} y1="200" x2={tick.x} y2="205" stroke="var(--line)" strokeWidth="1" />
