@@ -218,7 +218,7 @@ export default function Dashboard() {
     setCurrentRunMetrics([]);
 
     const envTag = selectedEnv === 'client-wasm' ? 'WASM' : selectedEnv === 'client-webgpu' ? 'WebGPU' : 'Server';
-    addLog('System', 'info', `Executing targeted benchmark on: ${selectedEnv.toUpperCase()}...`);
+    addLog('System', 'info', `Executing targeted benchmark on: ${envTag === 'Server' ? 'SERVER API' : selectedEnv.toUpperCase()}...`);
 
     const payloadText = getPayloadBatch(inputText, activePreset);
     const cyclesData: BenchmarkMetrics[] = [];
@@ -624,7 +624,7 @@ export default function Dashboard() {
           </div>
         </div>
         <div className="mono" style={{ fontSize: '0.8rem', color: 'var(--ink-faint)', fontWeight: 500 }}>
-          Transformers.js v3 + WebGPU
+          Transformers.js v4 + WebGPU
         </div>
       </div>
 
@@ -724,7 +724,7 @@ export default function Dashboard() {
                 cursor: 'pointer',
                 transition: 'all var(--transition)'
               }}>
-                <input type="radio" checked={selectedEnv === 'client-wasm'} onChange={() => setSelectedEnv('client-wasm')} disabled={isBatchRunning || isRunning} style={{ display: 'none' }} />
+                <input type="radio" name="benchmark-environment" checked={selectedEnv === 'client-wasm'} onChange={() => setSelectedEnv('client-wasm')} disabled={isBatchRunning || isRunning} style={{ accentColor: 'var(--color-wasm)', marginRight: '8px' }} />
                 <Monitor className="color-wasm" size={16} />
                 <span style={{ fontSize: '0.85rem', fontWeight: 500, marginLeft: '10px', color: 'var(--ink)' }}>Client: WebAssembly (WASM CPU)</span>
               </label>
@@ -738,7 +738,7 @@ export default function Dashboard() {
                 cursor: 'pointer',
                 transition: 'all var(--transition)'
               }}>
-                <input type="radio" checked={selectedEnv === 'client-webgpu'} onChange={() => setSelectedEnv('client-webgpu')} disabled={isBatchRunning || isRunning} style={{ display: 'none' }} />
+                <input type="radio" name="benchmark-environment" checked={selectedEnv === 'client-webgpu'} onChange={() => setSelectedEnv('client-webgpu')} disabled={isBatchRunning || isRunning} style={{ accentColor: 'var(--color-webgpu)', marginRight: '8px' }} />
                 <Cpu className="color-webgpu" size={16} />
                 <span style={{ fontSize: '0.85rem', fontWeight: 500, marginLeft: '10px', color: 'var(--ink)' }}>Client: WebGPU (VRAM GPU)</span>
               </label>
@@ -752,7 +752,7 @@ export default function Dashboard() {
                 cursor: 'pointer',
                 transition: 'all var(--transition)'
               }}>
-                <input type="radio" checked={selectedEnv === 'server-railway'} onChange={() => setSelectedEnv('server-railway')} disabled={isBatchRunning || isRunning} style={{ display: 'none' }} />
+                <input type="radio" name="benchmark-environment" checked={selectedEnv === 'server-railway'} onChange={() => setSelectedEnv('server-railway')} disabled={isBatchRunning || isRunning} style={{ accentColor: 'var(--color-server)', marginRight: '8px' }} />
                 <Server className="color-server" size={16} />
                 <span style={{ fontSize: '0.85rem', fontWeight: 500, marginLeft: '10px', color: 'var(--ink)' }}>Server: Container API (Node.js)</span>
               </label>
@@ -915,7 +915,7 @@ export default function Dashboard() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <h2 className="eyebrow" style={{ color: 'var(--ink)', fontSize: '0.9rem', margin: 0 }}>Grouped Payload Crossover Analysis (Warm RTT)</h2>
           <span className="meta" style={{ color: 'var(--color-server)', fontWeight: 600 }}>
-            Live Railway Cloud Network Latency
+            Live Cloud Network Latency
           </span>
         </div>
         
@@ -1067,5 +1067,3 @@ export default function Dashboard() {
     </div>
   );
 }
-
-
